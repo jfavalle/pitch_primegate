@@ -31,6 +31,7 @@ import {
   Shield,
   Zap,
   ArrowRight,
+  ShieldCheck,
 } from 'lucide-react';
 
 // ==================== DATA ====================
@@ -171,14 +172,15 @@ function GlassCard({ children, className = '', hoverEffect = true }: { children:
   );
 }
 
-function MetricCard({ value, label }: { value: string; label: string }) {
+function MetricCard({ value, label, subtitle }: { value: string; label: string; subtitle?: string }) {
   return (
     <motion.div variants={fadeInUp}>
-      <GlassCard className="p-8 text-center">
-        <div className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent mb-2">
+      <GlassCard className="p-8 text-center h-full">
+        <div className="text-sm uppercase tracking-widest text-cyan-400 font-medium mb-2">{label}</div>
+        <div className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent mb-4">
           {value}
         </div>
-        <div className="text-gray-400 text-sm uppercase tracking-wider">{label}</div>
+        {subtitle && <div className="text-gray-400 text-xs leading-relaxed">{subtitle}</div>}
       </GlassCard>
     </motion.div>
   );
@@ -305,9 +307,21 @@ function Slide2Market() {
         </motion.div>
         
         <motion.div variants={staggerContainer} className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-          <MetricCard value="R$ 50B" label="TAM - Mercado Total" />
-          <MetricCard value="R$ 5B" label="SAM - Mercado Acessível" />
-          <MetricCard value="R$ 50M" label="SOM - Nossa Meta Ano 1" />
+          <MetricCard
+            value="Sem Oferta"
+            label="Demanda Latente"
+            subtitle="O mercado premium fracionado não existe no Brasil por falta de acesso direto, não por falta de compradores."
+          />
+          <MetricCard
+            value="Milhões de CNPJs"
+            label="Público-Alvo"
+            subtitle="Foco em empresas que buscam importar para consumo próprio de alto padrão ou revenda com alta margem."
+          />
+          <MetricCard
+            value="R$ 15 Milhões"
+            label="Nossa Meta (Ano 1)"
+            subtitle="Volume Bruto (GMV) movimentado apenas conectando essa demanda reprimida à fonte."
+          />
         </motion.div>
         
         <motion.div variants={fadeInUp} className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -333,12 +347,15 @@ function Slide2Market() {
                 <Shield className="w-6 h-6 text-green-400" />
               </div>
               <div>
-                <h4 className="text-white font-semibold mb-2">O Nosso Oceano Azul</h4>
-                <p className="text-gray-400 text-sm">
-                  Um nicho sem concorrência. Desenvolvemos e curamos produtos exclusivos em modelo 
-                  fracionado (1m³) focado no B2B de alto padrão. Ex: 50 TVs para um hotel boutique 
-                  ou cadeiras de massagem smart para uma rede de salões.
-                </p>
+                <h4 className="text-white font-semibold mb-3">O Nosso Oceano Azul</h4>
+                <div className="space-y-3">
+                  <p className="text-gray-400 text-sm">
+                    Qualquer <span className="text-cyan-400 font-semibold">CNPJ é um cliente em potencial</span>. Nosso foco vai muito além de nichos. Atendemos desde o empresário que deseja importar eletroeletrônicos e gadgets exclusivos para suas casas de alto padrão.
+                  </p>
+                  <p className="text-gray-400 text-sm">
+                    Até o empreendedor que importa 7 adegas de luxo (uma para uso próprio e 6 para revenda com <span className="text-cyan-400 font-semibold">margem máxima</span>). Nós suprimos a falta de oferta premium.
+                  </p>
+                </div>
               </div>
             </div>
           </GlassCard>
@@ -457,7 +474,55 @@ function Slide4Products() {
   );
 }
 
-function Slide5Breakeven() {
+function Slide5Moat() {
+  return (
+    <section className="min-h-screen w-full snap-start flex flex-col justify-center items-center relative overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-gray-950 via-gray-900 to-black" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-amber-900/15 via-transparent to-transparent" />
+
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={staggerContainer}
+        className="relative z-10 px-6 max-w-6xl mx-auto w-full"
+      >
+        <motion.div variants={fadeInUp} className="text-center mb-12">
+          <span className="text-cyan-400 text-sm uppercase tracking-widest mb-4 block">Vantagem Competitiva</span>
+          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+            A Vantagem Injusta
+          </h2>
+          <p className="text-gray-400 text-lg max-w-2xl mx-auto italic">
+            (The Moat)
+          </p>
+        </motion.div>
+
+        <motion.div variants={fadeInUp} className="flex justify-center">
+          <GlassCard className="p-8 md:p-10 max-w-2xl" hoverEffect={false}>
+            <div className="flex items-start gap-6">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-500/20 to-cyan-500/20 flex items-center justify-center flex-shrink-0">
+                <ShieldCheck className="w-8 h-8 text-amber-400" />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
+                  China Connect: 15 Anos Direto da Fonte
+                </h3>
+                <p className="text-gray-300 leading-relaxed mb-3">
+                  Não somos uma ideia no papel. O projeto é idealizado por Thiago, líder da Trade China Connect, com mais de 15 anos de expertise e 50 viagens à China.
+                </p>
+                <p className="text-gray-300 leading-relaxed">
+                  Possuímos <span className="text-cyan-400 font-semibold">escritório e equipe local na Ásia</span> que executa de ponta a ponta: busca de fornecedores de produtos exclusivos, verificação de materiais, certificação de qualidade rigorosa e acompanhamento presencial até o embarque do container.
+                </p>
+              </div>
+            </div>
+          </GlassCard>
+        </motion.div>
+      </motion.div>
+    </section>
+  );
+}
+
+function Slide6Breakeven() {
   return (
     <section className="min-h-screen w-full snap-start flex flex-col justify-center items-center relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-gray-950 via-gray-900 to-black" />
@@ -498,10 +563,12 @@ function Slide5Breakeven() {
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: 'rgba(17, 24, 39, 0.95)',
-                      border: '1px solid rgba(255,255,255,0.1)',
+                      backgroundColor: '#1f2937',
+                      color: '#f3f4f6',
+                      border: '1px solid #374151',
                       borderRadius: '8px',
                     }}
+                    itemStyle={{ color: '#f3f4f6' }}
                     formatter={(value: number) => [`R$ ${value.toLocaleString()}`, '']}
                   />
                   <Line
@@ -546,7 +613,7 @@ function Slide5Breakeven() {
   );
 }
 
-function Slide6Vision() {
+function Slide7Vision() {
   return (
     <section className="min-h-screen w-full snap-start flex flex-col justify-center items-center relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-gray-950 via-gray-900 to-black" />
@@ -628,7 +695,7 @@ function Slide6Vision() {
   );
 }
 
-function Slide7Final() {
+function Slide8Final() {
   const [activeSegment, setActiveSegment] = useState<number | null>(null);
 
   return (
@@ -687,10 +754,12 @@ function Slide7Final() {
                     </Pie>
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: 'rgba(17, 24, 39, 0.95)',
-                        border: '1px solid rgba(255,255,255,0.1)',
+                        backgroundColor: '#1f2937',
+                        color: '#f3f4f6',
+                        border: '1px solid #374151',
                         borderRadius: '8px',
                       }}
+                      itemStyle={{ color: '#f3f4f6' }}
                       formatter={(value: number, name: string) => [`${value}%`, name]}
                     />
                   </PieChart>
@@ -762,7 +831,7 @@ function Slide7Final() {
 function App() {
   const [activeSlide, setActiveSlide] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
-  const totalSlides = 7;
+  const totalSlides = 8;
 
   const handleDotClick = (index: number) => {
     if (containerRef.current) {
@@ -810,9 +879,10 @@ function App() {
         <Slide2Market />
         <Slide3Solution />
         <Slide4Products />
-        <Slide5Breakeven />
-        <Slide6Vision />
-        <Slide7Final />
+        <Slide5Moat />
+        <Slide6Breakeven />
+        <Slide7Vision />
+        <Slide8Final />
       </div>
     </div>
   );
